@@ -1,0 +1,15 @@
+@model IEnumerable<(int id, string name)>
+
+<h2>Switch Profile (demo)</h2>
+
+<ul>
+@foreach(var p in Model)
+{
+    <li>
+        <form method="post" asp-action="Switch">
+            <input type="hidden" name="id" value="@p.id" />
+            <button type="submit">Switch to @p.name</button>
+        </form>
+    </li>
+}
+</ul>

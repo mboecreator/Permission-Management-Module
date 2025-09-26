@@ -1,0 +1,53 @@
+@model IEnumerable<PermissionsModule.Shared.UserDto>
+@{
+    ViewData["Title"] = "Users";
+    var canManage = ViewData["CanManageUsers"] as bool? ?? false;
+}
+
+<h2>Users</h2>
+<p>Manage user accounts, assign roles, and control permissions.</p>
+
+@if (canManage)
+{
+    <div class="mb-3">
+        <a href="@Url.Action("Create")" class="btn btn-primary">Create New User</a>
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach(var u in Model)
+        {
+            <tr>
+                <td>@u.Email</td>
+                <td>@u.FirstName</td>
+                <td>@u.LastName</td>
+                <td>
+                    @if (canManage)
+                    {
+                        <a href="@Url.Action("Edit", new { id = u.Id })" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="@Url.Action("ManageRoles", new { id = u.Id })" class="btn btn-sm btn-outline-secondary">Roles</a>
+                        <form method="post" action="@Url.Action("Delete", new { id = u.Id })" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No users from API or API not available.</p>
+}

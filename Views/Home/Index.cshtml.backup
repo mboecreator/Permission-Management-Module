@@ -1,0 +1,8 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h2>Welcome to the Permissions Management</h2>
+<p>This is a minimal scaffold. Use the Users menu to see permission-based options.</p>
+
+<a href="/Users">Go to Users</a>

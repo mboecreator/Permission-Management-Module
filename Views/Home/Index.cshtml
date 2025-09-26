@@ -1,0 +1,365 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Welcome to the Permissions Management System</p>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Users Card -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <div class="card-icon users-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h5 class="card-title">Users</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Manage user accounts, view user details, and handle user permissions.</p>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="card-actions">
+                    <a href="/Users" class="btn btn-primary">View Users</a>
+                    <a href="/Users/Manage" class="btn btn-outline">Manage</a>
+                </div>
+            }
+            else
+            {
+                <div class="card-actions">
+                    <span class="no-permission">Please login to manage users</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Roles & Permissions Card -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <div class="card-icon roles-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h5 class="card-title">Roles & Permissions</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Configure roles, assign permissions, and manage access control.</p>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="card-actions">
+                    <a href="/Roles" class="btn btn-primary">View Roles</a>
+                </div>
+            }
+            else
+            {
+                <div class="card-actions">
+                    <span class="no-permission">Please login to manage roles</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Profiles Card -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <div class="card-icon profiles-icon">
+                <i class="fas fa-user-cog"></i>
+            </div>
+            <h5 class="card-title">Profiles</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Switch between different user profiles and manage profile settings.</p>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="card-actions">
+                    <a href="/Profiles" class="btn btn-primary">View Profiles</a>
+                </div>
+            }
+            else
+            {
+                <div class="card-actions">
+                    <span class="no-permission">Please login to manage profiles</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Account Management Card -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <div class="card-icon account-icon">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h5 class="card-title">Account</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Manage your account settings, login preferences, and security.</p>
+            <div class="card-actions">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a href="/Account/Login" class="btn btn-primary">My Profile</a>
+                    <form method="post" action="/Account/Logout" style="display:inline;">
+                        <button type="submit" class="btn btn-danger">Logout</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="/Account/Login" class="btn btn-primary">Login</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- System Status Card -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <div class="card-icon status-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h5 class="card-title">System Status</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">View system health, performance metrics, and activity logs.</p>
+            <div class="card-actions">
+                <span class="status-badge online">System Online</span>
+                <small class="last-updated">Last updated: Just now</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Card -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <div class="card-icon actions-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h5 class="card-title">Quick Actions</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text">Frequently used actions and shortcuts for common tasks.</p>
+            <div class="card-actions">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a href="/Users/Manage" class="btn btn-outline full-width">Add User</a>
+                    <a href="/Roles" class="btn btn-outline full-width">Create Role</a>
+                }
+                else
+                {
+                    <a href="/Account/Login" class="btn btn-primary full-width">Get Started</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.dashboard-header {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.dashboard-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.dashboard-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.dashboard-card {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.card-header {
+    padding: 2rem 2rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.card-body {
+    padding: 0 2rem 2rem;
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.users-icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.roles-icon {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.profiles-icon {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.account-icon {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.status-icon {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.actions-icon {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.card-title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.card-text {
+    color: #718096;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.7rem 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+.btn-outline:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+    box-shadow: 0 4px 16px rgba(255, 107, 107, 0.3);
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    color: white;
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.no-permission {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.status-badge {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.online {
+    background: #48bb78;
+    color: white;
+}
+
+.last-updated {
+    color: #a0aec0;
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+@@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .dashboard-header {
+        padding: 2rem 1rem;
+    }
+    
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+    
+    .card-actions {
+        flex-direction: column;
+    }
+}
+</style>
